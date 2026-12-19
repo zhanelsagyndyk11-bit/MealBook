@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="kz.mealbook.app.ShoppingGeneratorTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-18T07:50:28" hostname="67ee4427700a" time="0.012">
+  <properties/>
+  <testcase name="kazakhQuery" classname="kz.mealbook.app.ShoppingGeneratorTest" time="0.002"/>
+  <testcase name="missingMeasure" classname="kz.mealbook.app.ShoppingGeneratorTest" time="0.0"/>
+  <testcase name="offlineRecipeDetails" classname="kz.mealbook.app.ShoppingGeneratorTest" time="0.006"/>
+  <testcase name="ignoresBlankNames" classname="kz.mealbook.app.ShoppingGeneratorTest" time="0.0"/>
+  <testcase name="blankQuery" classname="kz.mealbook.app.ShoppingGeneratorTest" time="0.0"/>
+  <testcase name="normalizesSearch" classname="kz.mealbook.app.ShoppingGeneratorTest" time="0.0"/>
+  <testcase name="offlineUnknown" classname="kz.mealbook.app.ShoppingGeneratorTest" time="0.0"/>
+  <testcase name="mixedUnits" classname="kz.mealbook.app.ShoppingGeneratorTest" time="0.001"/>
+  <testcase name="emptyBasket" classname="kz.mealbook.app.ShoppingGeneratorTest" time="0.0"/>
+  <testcase name="russianQuery" classname="kz.mealbook.app.ShoppingGeneratorTest" time="0.0"/>
+  <testcase name="offlineRice" classname="kz.mealbook.app.ShoppingGeneratorTest" time="0.0"/>
+  <testcase name="mergesCaseInsensitive" classname="kz.mealbook.app.ShoppingGeneratorTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

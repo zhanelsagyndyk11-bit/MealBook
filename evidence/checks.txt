@@ -1,0 +1,13 @@
+BUILD SUCCESSFUL in 27s
+46 actionable tasks: 16 executed, 30 up-to-date
+SQLite | DAO query simulation: PASS (search cache, independent saved record, individual and full check removal)
+TheMealDB HTTP | chicken: 21 matches; lookup: 52940 title / instructions / ingredient: PASS
+445c74636b6591388aa7705bea2ce37bf7440814c980d06f963e080c05fd354e  MealBook-debug.apk
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1

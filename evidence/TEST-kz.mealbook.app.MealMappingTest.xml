@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="kz.mealbook.app.MealMappingTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-18T07:50:28" hostname="67ee4427700a" time="0.037">
+  <properties/>
+  <testcase name="nullResultsAreEmpty" classname="kz.mealbook.app.MealMappingTest" time="0.027"/>
+  <testcase name="missingMeasureIsSafe" classname="kz.mealbook.app.MealMappingTest" time="0.009"/>
+  <testcase name="skipsGapsAndReadsLastIngredient" classname="kz.mealbook.app.MealMappingTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
