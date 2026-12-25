@@ -34,18 +34,20 @@ import kz.mealbook.app.domain.*
 import kz.mealbook.app.ui.*
 
 class MainActivity : ComponentActivity() {
+    companion object {
+        @Volatile private var shared: MealDatabase? = null
+        private fun database(context: android.content.Context): MealDatabase =
+            shared ?: synchronized(this) {
+                shared ?: Room.databaseBuilder(context.applicationContext, MealDatabase::class.java, "mealbook.db")
+                    .build().also { shared = it }
+            }
+    }
+    private val db by lazy { database(applicationContext) }
     private val vm by
         viewModels<MealViewModel> {
             object : ViewModelProvider.Factory {
                 @Suppress("UNCHECKED_CAST")
                 override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                    val db =
-                        Room.databaseBuilder(
-                                applicationContext,
-                                MealDatabase::class.java,
-                                "mealbook.db",
-                            )
-                            .build()
                     return MealViewModel(MealRepository(db, Network.api)) as T
                 }
             }
@@ -53,7 +55,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { MealTheme { MealApp(vm) } }
+        setContent { MealTheme { MealApp(vm, db) } }
     }
 }
 
@@ -76,12 +78,17 @@ fun MealTheme(content: @Composable () -> Unit) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MealApp(vm: MealViewModel) {
+fun MealApp(vm: MealViewModel, db: MealDatabase) {
+    var kitchen by rememberSaveable { mutableStateOf(false) }
+    var tab by rememberSaveable { mutableStateOf(0) }
+    if (kitchen) {
+        Kitchen(db) { kitchen = false }
+        return
+    }
     val state by vm.state.collectAsStateWithLifecycle()
     val saved by vm.saved.collectAsStateWithLifecycle()
     val shopping by vm.shopping.collectAsStateWithLifecycle()
     val checks by vm.checks.collectAsStateWithLifecycle()
-    var tab by rememberSaveable { mutableStateOf(0) }
     val focus = LocalFocusManager.current
     val searchNow = {
         focus.clearFocus()
@@ -95,6 +102,7 @@ fun MealApp(vm: MealViewModel) {
                 title = {
                     Text(if (meal == null) "MealBook" else "Рецепт", fontWeight = FontWeight.Bold)
                 },
+                actions = { if (meal == null) Button(onClick = { kitchen = true }) { Text("Асүй +") } },
                 navigationIcon = { if (meal != null) TextButton(onClick = vm::close) { Text("←") } },
             )
         },

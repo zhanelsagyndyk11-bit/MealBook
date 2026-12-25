@@ -26,3 +26,20 @@ jobs:
         with:
           name: MealBook-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload unit test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: MealBook-tests
+          path: app/build/reports/tests/testDebugUnitTest/
+
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false jsdom@24
+      - run: node checks/catalog.cjs
